@@ -93,23 +93,25 @@ const showMenuCategory = ()=>{
 }
 
 const showMenuItem = (arr,str,stp)=>{
-    console.log("\n".padEnd(20,"=")+arr.name+"\n".padStart(20,"="))
+    let {name, item}=arr
+
+    console.log("\n".padEnd(20,"=")+name+"\n".padStart(20,"="))
     // for (let i=0;i<menuCategories[c].item.length;i++) {
     //     console.log(i+1+". "+menuCategories[c].item[i].name+" : "+menuCategories[c].item[i].price);
     // }
     const start = str
-    if(arr.item.length<stp){
-        stp = arr.item.length
+    if(item.length<stp){
+        stp = item.length
     }
     while (str<stp) {
-        console.log(str+1+". "+arr.item[str].name+" : "+arr.item[str].price.toLocaleString("id-ID"));
+        console.log(str+1+". "+item[str].name+" : "+item[str].price.toLocaleString("id-ID"));
         str++
     }
-    if(stp == arr.item.length){
+    if(stp == item.length){
         console.log("\n".padEnd(50,"="))
-    }else if(stp<arr.item.length && start>0){
+    }else if(stp<item.length && start>0){
         console.log("\n<<prev ".padEnd(40,"=")+" next>>")
-    }else if(stp == arr.item.length){
+    }else if(stp == item.length){
         console.log("\n<<prev ".padEnd(50,"="))
     }else{
         console.log("\n"+" next>>".padStart(50,"="))
@@ -149,10 +151,11 @@ const cartInterface = async () =>{
         return back;
     }
     cart.forEach((item, i)=>{
-        const total = item.price*item.quantity
+        let {name,price,quantity} = item
+        const total = price*quantity
         totalPrice += total
-        console.log((i+1)+". "+item.name+" : Rp. "+item.price.toLocaleString("id-ID"))
-        console.log("  Jumlah : "+item.quantity)
+        console.log((i+1)+". "+name+" : Rp. "+price.toLocaleString("id-ID"))
+        console.log("  Jumlah : "+quantity)
         console.log("  Harga Total : Rp. "+total.toLocaleString("id-ID"))
     })
     console.log("Total Bayar : "+totalPrice.toLocaleString("id-ID"))
