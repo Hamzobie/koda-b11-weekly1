@@ -73,53 +73,100 @@ const menuCategories = [
     },
 ]
 
-const showMainMenu = ()=>{
-    const welcomeTop = "Selamat Datang"
-    const welcomeBot = "Di Hokben"
-    console.log(welcomeTop.padStart(30,"=")+"".padEnd(20,"=")+"\n")
-    for (let i=0;i<mainMenu.length;i++) {
-        console.log(i+1+". "+mainMenu[i]);
-    }
-    console.log("\n"+welcomeBot.padStart(30,"=")+"".padEnd(20,"=")+"\n")
-}
+const show = {
+    menu : ()=>{
+        const welcomeTop = "Selamat Datang"
+        const welcomeBot = "Di Hokben"
+        console.log(welcomeTop.padStart(30,"=")+"".padEnd(20,"=")+"\n")
+        for (let i=0;i<mainMenu.length;i++) {
+            console.log(i+1+". "+mainMenu[i]);
+        }
+        console.log("\n"+welcomeBot.padStart(30,"=")+"".padEnd(20,"=")+"\n")
+    },
+    category :()=>{
+        console.log("=======Kategori Menu=======\n")
+        for (let i=0;i<menuCategories.length;i++) {
+            console.log(i+1+". "+menuCategories[i].name);
+        }
+        console.log("\nKetik Keluar untuk keluar dari menu")
+        console.log("\n===========================\n")
+    }, 
+    item : (arr,str,stp)=>{
+        let {name, item}=arr
 
-const showMenuCategory = ()=>{
-    console.log("=======Kategori Menu=======\n")
-    for (let i=0;i<menuCategories.length;i++) {
-        console.log(i+1+". "+menuCategories[i].name);
+        console.log("\n".padEnd(20,"=")+name+"\n".padStart(20,"="))
+        // for (let i=0;i<menuCategories[c].item.length;i++) {
+        //     console.log(i+1+". "+menuCategories[c].item[i].name+" : "+menuCategories[c].item[i].price);
+        // }
+        const start = str
+        if(item.length<stp){
+            stp = item.length
+        }
+        while (str<stp) {
+            console.log(str+1+". "+item[str].name+" : "+item[str].price.toLocaleString("id-ID"));
+            str++
+        }
+        if(stp == item.length){
+            console.log("\n".padEnd(50,"="))
+        }else if(stp<item.length && start>0){
+            console.log("\n<<prev ".padEnd(40,"=")+" next>>")
+        }else if(stp == item.length){
+            console.log("\n<<prev ".padEnd(50,"="))
+        }else{
+            console.log("\n"+" next>>".padStart(50,"="))
+        }
+        console.log("Ketik 'keluar' untuk keluar dari menu ini")
+        console.log("Ketik next/prev untuk membuka menu lain\n")
+        console.log("".padEnd(50,"="))
     }
-    console.log("\nKetik Keluar untuk keluar dari menu")
-    console.log("\n===========================\n")
 }
+// const showMainMenu = ()=>{
+//     const welcomeTop = "Selamat Datang"
+//     const welcomeBot = "Di Hokben"
+//     console.log(welcomeTop.padStart(30,"=")+"".padEnd(20,"=")+"\n")
+//     for (let i=0;i<mainMenu.length;i++) {
+//         console.log(i+1+". "+mainMenu[i]);
+//     }
+//     console.log("\n"+welcomeBot.padStart(30,"=")+"".padEnd(20,"=")+"\n")
+// }
 
-const showMenuItem = (arr,str,stp)=>{
-    let {name, item}=arr
+// const showMenuCategory = ()=>{
+//     console.log("=======Kategori Menu=======\n")
+//     for (let i=0;i<menuCategories.length;i++) {
+//         console.log(i+1+". "+menuCategories[i].name);
+//     }
+//     console.log("\nKetik Keluar untuk keluar dari menu")
+//     console.log("\n===========================\n")
+// }
 
-    console.log("\n".padEnd(20,"=")+name+"\n".padStart(20,"="))
-    // for (let i=0;i<menuCategories[c].item.length;i++) {
-    //     console.log(i+1+". "+menuCategories[c].item[i].name+" : "+menuCategories[c].item[i].price);
-    // }
-    const start = str
-    if(item.length<stp){
-        stp = item.length
-    }
-    while (str<stp) {
-        console.log(str+1+". "+item[str].name+" : "+item[str].price.toLocaleString("id-ID"));
-        str++
-    }
-    if(stp == item.length){
-        console.log("\n".padEnd(50,"="))
-    }else if(stp<item.length && start>0){
-        console.log("\n<<prev ".padEnd(40,"=")+" next>>")
-    }else if(stp == item.length){
-        console.log("\n<<prev ".padEnd(50,"="))
-    }else{
-        console.log("\n"+" next>>".padStart(50,"="))
-    }
-    console.log("Ketik 'keluar' untuk keluar dari menu ini")
-    console.log("Ketik next/prev untuk membuka menu lain\n")
-    console.log("".padEnd(50,"="))
-}
+// const showMenuItem = (arr,str,stp)=>{
+//     let {name, item}=arr
+
+//     console.log("\n".padEnd(20,"=")+name+"\n".padStart(20,"="))
+//     // for (let i=0;i<menuCategories[c].item.length;i++) {
+//     //     console.log(i+1+". "+menuCategories[c].item[i].name+" : "+menuCategories[c].item[i].price);
+//     // }
+//     const start = str
+//     if(item.length<stp){
+//         stp = item.length
+//     }
+//     while (str<stp) {
+//         console.log(str+1+". "+item[str].name+" : "+item[str].price.toLocaleString("id-ID"));
+//         str++
+//     }
+//     if(stp == item.length){
+//         console.log("\n".padEnd(50,"="))
+//     }else if(stp<item.length && start>0){
+//         console.log("\n<<prev ".padEnd(40,"=")+" next>>")
+//     }else if(stp == item.length){
+//         console.log("\n<<prev ".padEnd(50,"="))
+//     }else{
+//         console.log("\n"+" next>>".padStart(50,"="))
+//     }
+//     console.log("Ketik 'keluar' untuk keluar dari menu ini")
+//     console.log("Ketik next/prev untuk membuka menu lain\n")
+//     console.log("".padEnd(50,"="))
+// }
 
 const addToCart = (obj,quantity)=>{
     const exist = cart.find((item => item.name === obj.name))
@@ -185,7 +232,7 @@ const historyInterface = async () =>{
             console.clear()
             return back;
         }
-        while(open){
+        do{
             let totalPrice = 0
             console.log("Histori Pembelian".padStart(30,"=")+"".padEnd(20,"=")+"\n")
             console.log(" Transaksi pada ".padStart(10,"=")+history[i].date+" ".padEnd(10,"="))
@@ -231,7 +278,7 @@ const historyInterface = async () =>{
                     break;
             }
             
-        }
+        }while(open)
         console.clear()
     } catch (e) {
         console.log(e)
@@ -243,7 +290,7 @@ const mainMenuInterface = async () =>{
         let open = true
 
         while(open){
-            showMainMenu()
+            show.menu()
             let answer = await userAnswer("Masukan pilihan menu 1 - 4 : ")
 
             switch (answer) {
@@ -272,32 +319,40 @@ const mainMenuInterface = async () =>{
                     break;
             }
         }
-        console.log(" Terima kasih sudah memsan Hokben ".padEnd(10,"=").padStart(10,"="))
+        console.log(" Terima kasih sudah memesan di Hokben ".padEnd(10,"=").padStart(10,"="))
         rl.close()
     } catch (e) {
         console.log(e)
     }
 }
 
-const menuCategoriesInterface = async () =>{
+const menuCategoriesInterface = () =>{
     try {
         let open = true
 
         while (open) {
-            showMenuCategory()
-            let answer = await userAnswer("Masukan kategori menu pilihan anda : ")
-            if (answer === "keluar") {
+            show.category()
+            return userAnswer("Masukan kategori menu pilihan anda : ")
+            .then(answer =>{
+                 if (answer === "keluar") {
                 open = false;
-            } else {
-                const selectedCategory = menuCategories[Number(answer) - 1];
-                if (selectedCategory) {
-                    console.clear()
-                    await menuItemInterface(selectedCategory);
                 } else {
-                    console.log("\n! Kategori tidak tersedia.");
+                    const selectedCategory = menuCategories[Number(answer) - 1];
+                    if (selectedCategory) {
+                        console.clear()
+                        return menuItemInterface(selectedCategory)
+                        .then(()=>menuCategoriesInterface());
+                    } else {
+                        console.log("\n! Kategori tidak tersedia.");
+                    }
                 }
-            }
-            console.clear()
+            }).then(()=>{
+                 console.clear()
+            })
+            .catch((e)=>{
+                console.log("error : "+e)
+            })
+           
         }
     } catch (e) {
         console.log(e)
@@ -311,7 +366,7 @@ const menuItemInterface = async (arr) =>{
         let stp = 10
         
         while (open) {
-            showMenuItem(arr,str,stp)
+            show.item(arr,str,stp)
             console.log(`[Info: Menampilkan ${str + 1}-${Math.min(stp, arr.item.length)} dari ${arr.item.length} item]`);
             let answer = (await userAnswer("Pilih menu pilihan anda : ")).trim().toLowerCase()
     
