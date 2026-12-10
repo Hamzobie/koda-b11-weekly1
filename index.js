@@ -16,62 +16,19 @@ const mainMenu = [
    "Keluar"
 ]
 
-const menuCategories = [
-    {
-        name : "Bento",
-        item : [
-            { name: "HOKA SUKA SANKAKU AGE", price: 26364 },{ name: "HOKA SUKA 2 SANKAKU AGE", price: 39091 },{ name: "IRODORI BENTO - AGEMONO PLATTER", price: 61819 },{ name: "IRODORI BENTO 1", price: 54091 },
-            { name: "IRODORI BENTO 2", price: 60455 },{ name: "PAKET BLACKPEPPER MISO CHICKEN", price: 36819 },{ name: "PREMIUM (FAVORITE) SET CHICKEN", price: 53637 },{ name: "PREMIUM SET BEEF", price: 65455 },
-            { name: "HOKA HEMAT 1", price: 26819 },{ name: "HOKA HEMAT 2", price: 26819 },{ name: "VALUE SET 1", price: 32273 },{ name: "VALUE SET 2", price: 32273 },{ name: "SIMPLE SET CHICKEN TERIYAKI", price: 39546 },
-            { name: "BENTO SPECIAL 1", price: 59091 },{ name: "BENTO SPECIAL 2", price: 64546 },{ name: "PAKET BENTO A", price: 57728 },{ name: "PAKET BENTO B", price: 48637 },{ name: "KIDZU BENTO 1", price: 50000 },
-            { name: "KIDZU BENTO 2", price: 50000 },{ name: "ITAMEMONO PLATTER", price: 93637 },{ name: "SIMPLE SET CHICKEN YAKINIKU", price: 39546 },{ name: "PAKET BENTO B", price: 48637 }
-        ]
-    },
-    {
-        name : "Hoka Noodles",
-        item : [
-            { name: "UMAMI SHIO DRY RAMEN", price: 43637 },{ name: "CREAMY DRY RAMEN", price: 43637 },{ name: "TOKYO BOWL - WAFU YAKISOBA", price: 20000 },
-            { name: "HOKKAIDO MISO RAMEN", price: 33637 },{ name: "SPICY RAMEN", price: 36364 },{ name: "TORI PAITAN RAMEN", price: 33637 }
-        ]
-    },
-    {
-        name : "Hoka Donburi",
-        item : [
-            { name: "SUPER BOWL CHICKEN TERIYAKI SANKAKU AGE", price: 32728 },{ name: "SUPER BOWL GYU SOBORO SHRIMP ROLL", price: 18182 },{ name: "S.BOWL GYU SOBORO TB", price: 18182 },{ name: "SUPER BOWL GYU SOBORO EGG CHICKEN ROLL", price: 18182 },
-            { name: "YAKIMESHI ROYALE", price: 28637 },{ name: "OKAYU NI TAMAGO", price: 10455 },{ name: "YAKIMESHI", price: 10455 },{ name: "HOKA DELIGHT - MINI TORI BALL", price: 15000 },{ name: "HOKA DELIGHT - MINI SHRIMP ROLL", price: 15000 },
-            { name: "TOKYO BOWL - GYU SOBORO DON", price: 20000 },{ name: "Super Bowl Beef Teriyaki + Egg Chicken Roll", price: 38182 },{ name: "SUPER BOWL BEEF TERIYAKI + SHRIMP ROLL", price: 38182 },{ name: "SUPER BOWL BEEF TERIYAKI + TORI BALL", price: 38182 },
-        ]
-    },
-    {
-        name : "Hoka Ala Carte",
-        item : [
-            { name: "KOBACHI BENTO 5", price: 19546 },{ name: "NORI MAKI UMASHIO MINI SHRIMP ROLL", price: 16364 },{ name: "NORI MAKI YAKIMESHI MINI SHRIMP ROLL", price: 16364 },
-            { name: "NORI MAKI SPICY YAKIMESHI MINI SHRIMP ROLL", price: 16364 },{ name: "GYOZA KAWA CHIPS ORIGINAL", price: 9091 },{ name: "KATSU SANDO MAYO SAUCE", price: 18182 },
-            { name: "YAKIMESHI BURRITO", price: 19546 },{ name: "SOBORO CREAMY KOROKKE 5 PCS", price: 29091 },{ name: "TAKOYAKI MENTAI", price: 36364 },
-            { name: "TAKOYAKI ORIGINAL", price: 34546 },{ name: "SHUMAY FURAI (3pcs)", price: 14546 },{ name: "TAKOYAKI 5 PCS", price: 21364 }
-        ]
-    },
-    {
-        name : "Hoka Grab & Go",
-        item : [
-            { name: "SUPER BOWL CHICKEN TERIYAKI SANKAKU AGE 1", price: 32728 },{ name: "SUPER BOWL CHICKEN YAKINIKU SANKAKU AGE 2", price: 32728 },{ name: "SUPER BOWL GYU SOBORO SHRIMP ROLL", price: 18182 },
-            { name: "S.BOWL GYU SOBORO TB", price: 18182 },{ name: "SUPER BOWL GYU SOBORO EGG CHICKEN ROLL", price: 18182 },{ name: "DOUBLE MEAT BEEF TERIYAKI + BEEF YAKINIKU", price: 78182 },{ name: "DOUBLE MEAT CHICKEN TERIYAKI + CHICKEN YAKINIKU", price: 58637 },
-            { name: "DOUBLE MEAT MIX BEEF TERIYAKI + CHICKEN TERIYAKI", price: 68637 },{ name: "YAKIMESHI ROYALE A", price: 28637 },{ name: "YAKIMESHI ROYALE B", price: 28637 },{ name: "SPICY YAKIMESHI ROYALE A", price: 28637 },{ name: "SPICY YAKIMESHI ROYALE B", price: 28637 },
-            { name: "OKAYU NI TAMAGO", price: 10455 },{ name: "YAKIMESHI", price: 10455 },{ name: "HOKA DELIGHT - MINI TORI BALL", price: 15000 },{ name: "HOKA DELIGHT - MINI SHRIMP ROLL", price: 15000 },{ name: "HOKA DELIGHT - CURRY MINCHE BALL", price: 15000 },
-            { name: "TOKYO BOWL - GYU SOBORO DON", price: 20000 },{ name: "Super Bowl Beef Teriyaki + Egg Chicken Roll", price: 38182 },{ name: "SUPER BOWL BEEF TERIYAKI + SHRIMP ROLL", price: 38182 },{ name: "SUPER BOWL BEEF TERIYAKI + TORI BALL", price: 38182 },
-            { name: "SUPER BOWL BEEF YAKINIKU + EGG CHICKEN ROLL", price: 38182 },{ name: "SUPER BOWL BEEF YAKINIKU + SHRIMP ROLL", price: 38182 },{ name: "SUPER BOWL BEEF YAKINIKU + TORI BALL", price: 38182 }
-        ]
-    },
-    {
-        name : "Drinks",
-        item : [
-            { name: "HOJICHA LATTE 250 ML", price: 19091 },{ name: "COFFEE LATTE 250 ML", price: 19091 },{ name: "HAZELNUT LATTE 250 ML", price: 19091 },{ name: "ROYALE CHOCOLATE 250 ML", price: 19091 },
-            { name: "ICED COFFEE GANBATTE 250 ML", price: 16364 },{ name: "COLD OCHA", price: 9091 },{ name: "OCHA LYCHEE", price: 17273 },{ name: "Aqua", price: 9091 },{ name: "Teh Kotak Sosro", price: 9091 },
-            { name: "ICED MILO", price: 10910 },{ name: "KOORI KONYAKU CHOCOLATE", price: 21819 },{ name: "KOORI KONYAKU STRAWBERRY", price: 21819 },{ name: "FRESH ORANGE JUICE", price: 17273 },{ name: "FRESH MELON JUICE", price: 17273 },
-            { name: "ICED LEMON TEA", price: 10909 },{ name: "COCA COLA", price: 12728 },{ name: "MATCHA LATTE", price: 19091 }
-        ]
-    },
-]
+const link = "https://raw.githubusercontent.com/Hamzobie/koda-b11-weekly1/refs/heads/main/menu.json"
+
+const fetchData = async(link) =>{
+    try {
+        const res = await fetch(link)
+        const data = await res.json()
+        return data
+    } catch (err) {
+        return "Error ini bang!"+err
+    }
+} 
+
+const menuCategories = await fetchData(link)
 
 const show = {
     menu : ()=>{
