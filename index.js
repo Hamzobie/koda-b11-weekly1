@@ -21,7 +21,13 @@ const link = "https://raw.githubusercontent.com/Hamzobie/koda-b11-weekly1/refs/h
 const fetchData = async(link) =>{
     try {
         const res = await fetch(link)
+        if(!res.ok){
+            throw new Error("HTTP "+res.status)
+        }
         const data = await res.json()
+        if(!Array.isArray(data)){
+            throw new TypeErrorError("Format data invalid")
+        }
         return data
     } catch (err) {
         return "Error ini bang!"+err
@@ -77,13 +83,15 @@ const show = {
         console.log("".padEnd(50,"="))
     }
 }
-
+//add the explicit type checks
 const addToCart = (obj,quantity)=>{
-    const exist = cart.find((item => item.name === obj.name))
-    if(exist){
-        exist.quantity += quantity
-    }else {
-        cart.push({...obj,quantity})
+    if(Number.isInteger(quantity)){
+        const exist = cart.find((item => item.name === obj.name))
+        if(exist){
+            exist.quantity += quantity
+        }else {
+            cart.push({...obj,quantity})
+        }
     }
 }
 
@@ -237,22 +245,22 @@ const mainMenuInterface = async (show) =>{
         console.log(e)
     }
 }
-
-const menuCategoriesInterface = (showCategory) =>{
+//change the return into await to ensure loop work properly
+const menuCategoriesInterface = async(showCategory) =>{
     try {
         let open = true
 
         while (open) {
             showCategory.category()
-            return userAnswer("Masukan kategori menu pilihan anda : ")
-            .then(answer =>{
+            await userAnswer("Masukan kategori menu pilihan anda : ")
+            .then(async answer =>{
                  if (answer === "keluar") {
                     open = false;
                 } else {
                     const selectedCategory = menuCategories[Number(answer) - 1];
                     if (selectedCategory) {
                         console.clear()
-                        return menuItemInterface(showCategory.item,selectedCategory)
+                        await menuItemInterface(showCategory.item,selectedCategory)
                         .then(()=>menuCategoriesInterface());
                     } else {
                         console.log("\n! Kategori tidak tersedia.");
