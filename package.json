@@ -1,0 +1,30 @@
+{
+  "name": "koda-b11-weekly1",
+  "version": "1.0.0",
+  "description": "Task For Week2",
+  "keywords": [
+    "readline",
+    "javascript",
+    "weekly2"
+  ],
+  "homepage": "https://github.com/Hamzobie/koda-b11-weekly1#readme",
+  "bugs": {
+    "url": "https://github.com/Hamzobie/koda-b11-weekly1/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hamzobie/koda-b11-weekly1.git"
+  },
+  "license": "ISC",
+  "author": "Hamdani Zulva",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}
