@@ -50,3 +50,9 @@ m4-- false -->mainS
 categV-- false -->mainS
 contV-- false -->categS
 ```
+Weekly 1 Task Revise : 
+- Javascript 6 :add let into counter to prevent leaks into global scope
+- Javascript 6 : fix the manual function to alter the goods array, because last time the manual func just return container without changging the goods array
+- Weekly 1 : fix the category menu loop to remove the return statement
+- Weekly 1 : add flowchart and program intro in readme.md into repo
+- Weekly 1 : add explicit type check on add to cart and fetch function
