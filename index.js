@@ -1,7 +1,8 @@
 import { menuCategories } from './fetchData.js';
 import { show } from './showMethod.js';
 import * as readline from 'node:readline';
-const today = new Date().toLocaleString("id-ID")
+import moment from 'moment'
+const today = moment.format('L')
 
 const rl = readline.createInterface({
   input: process.stdin,
